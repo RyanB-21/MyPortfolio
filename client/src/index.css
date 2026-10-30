@@ -1,0 +1,33 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background-color: #1a1a1a;
+  color: #ccccff;
+  text-align: center;
+}
+
+h1, h2, h3 {
+  margin-top: 1.2em;
+  margin-bottom: 0.5em;
+}
+
+p {
+  line-height: 1.6;
+  margin-bottom: 1em;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+nav {
+  margin-bottom: 20px;
+}
+
+div {
+  padding: 0 20px;
+}
+
+img {
+  display: block;
+  margin: 0 auto 1em auto;
+}

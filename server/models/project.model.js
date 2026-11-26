@@ -31,6 +31,18 @@ const ProjectSchema = new mongoose.Schema({
     trim: true,
     required: "Description is required",
   },
+  image: {
+    type: String,
+    trim: true,
+  },
+  role: {
+    type: String,
+    trim: true,
+  },
+  outcome: {
+    type: String,
+    trim: true,
+  },
 });
 
 export default mongoose.model("Project", ProjectSchema);

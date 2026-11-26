@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { apiRequest } from '../api';
 
 // Contact displays contact info and a form that captures visitor
-// input, then redirects back to the Home page after submission.
+// input, saves it to the database through the backend, then
+// redirects back to the Home page after submission.
 export default function Contact() {
   const navigate = useNavigate();
 
@@ -15,6 +17,8 @@ export default function Contact() {
     email: '',
     message: ''
   });
+  const [error, setError] = useState('');
+  const [message, setMessage] = useState('');
 
   // Runs every time any input field changes; updates that field's
   // value in formData while leaving the others untouched
@@ -23,10 +27,26 @@ export default function Contact() {
   };
 
   // Runs when the form is submitted
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault(); // stops the default full-page reload/submit
-    console.log('Form submitted:', formData); // logs captured data for verification
-    navigate('/'); // redirects the user back to the Home page
+    setError('');
+    setMessage('');
+
+    try {
+      // The form uses firstName/lastName, the database uses
+      // firstname/lastname, so the names are mapped here
+      await apiRequest('/api/contacts', 'POST', {
+        firstname: formData.firstName,
+        lastname: formData.lastName,
+        email: formData.email,
+        phone: formData.phone,
+        message: formData.message
+      });
+      setMessage('Thank you! Your message was sent. Redirecting to Home...');
+      setTimeout(() => navigate('/'), 1500);
+    } catch (err) {
+      setError(err.message);
+    }
   };
 
   return (
@@ -34,6 +54,9 @@ export default function Contact() {
       <h1>Contact Me</h1>
       <p>Email: ryanbaboolal21@gmail.com</p>
       <p>Location: Brampton, Ontario</p>
+
+      {error && <p style={{ color: 'red' }}>{error}</p>}
+      {message && <p style={{ color: 'lightgreen' }}>{message}</p>}
 
       <form onSubmit={handleSubmit} style={{ display: 'inline-block', textAlign: 'left' }}>
         <div style={{ marginBottom: '15px' }}>

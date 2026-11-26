@@ -8,9 +8,9 @@ router.param("userId", userCtrl.userByID);
 
 router
   .route("/api/users")
-  .get(authCtrl.requireSignin, userCtrl.list)
+  .get(authCtrl.requireSignin, authCtrl.isAdmin, userCtrl.list)
   .post(userCtrl.create)
-  .delete(authCtrl.requireSignin, userCtrl.removeAll);
+  .delete(authCtrl.requireSignin, authCtrl.isAdmin, userCtrl.removeAll);
 
 router
   .route("/api/users/:userId")

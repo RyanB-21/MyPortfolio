@@ -1,5 +1,12 @@
-// Base address of the backend server
-export const API_URL = "http://localhost:3000";
+// Base address of the backend server. On the live site this comes from
+// the VITE_API_URL setting; on this computer it falls back to localhost.
+export const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
+
+// One function that every page uses to talk to the backend.
+// path   : the API address, e.g. "/api/projects"
+// method : GET, POST, PUT or DELETE
+// body   : the data to send (for POST and PUT)
+// token  : the sign-in token, sent so the backend knows who is asking
 export async function apiRequest(path, method = "GET", body = null, token = null) {
   const headers = { "Content-Type": "application/json" };
   if (token) {

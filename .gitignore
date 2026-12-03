@@ -2,4 +2,6 @@ node_modules
 client/node_modules
 client/dist
 client/dist.zip
+client/cypress/videos
+client/cypress/screenshots
 .history

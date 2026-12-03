@@ -168,21 +168,23 @@ export default function Project() {
       {/* The list everyone can see */}
       {projects.length === 0 && <p>No projects yet.</p>}
 
-      {projects.map((p) => (
-        <div key={p._id} style={{ marginBottom: '30px' }}>
-          <h2>{p.title}</h2>
-          {p.image && <img src={p.image} alt={p.title} style={{ width: '400px', maxWidth: '100%' }} />}
-          <p>{p.description}</p>
-          {p.role && <p><strong>My Role:</strong> {p.role}</p>}
-          {p.outcome && <p><strong>Outcome:</strong> {p.outcome}</p>}
-          {isAdmin && (
-            <div>
-              <button onClick={() => handleEdit(p)}>Edit</button>
-              <button onClick={() => handleDelete(p._id)} style={{ marginLeft: '10px' }}>Delete</button>
-            </div>
-          )}
-        </div>
-      ))}
+      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '30px' }}>
+        {projects.map((p) => (
+          <div key={p._id} style={{ width: '380px', marginBottom: '30px' }}>
+            <h2>{p.title}</h2>
+            {p.image && <img src={p.image} alt={p.title} width="380" height="260" loading="lazy" style={{ width: '100%', height: 'auto' }} />}
+            <p>{p.description}</p>
+            {p.role && <p><strong>My Role:</strong> {p.role}</p>}
+            {p.outcome && <p><strong>Outcome:</strong> {p.outcome}</p>}
+            {isAdmin && (
+              <div>
+                <button onClick={() => handleEdit(p)}>Edit</button>
+                <button onClick={() => handleDelete(p._id)} style={{ marginLeft: '10px' }}>Delete</button>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

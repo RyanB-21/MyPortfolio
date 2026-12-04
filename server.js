@@ -5,17 +5,16 @@ import mongoose from "mongoose";
 mongoose.Promise = global.Promise;
 
 mongoose
-  .connect(config.mongoUri, {
-    //useNewUrlParser: true,
-    //useCreateIndex: true,
-    //useUnifiedTopology: true
-  })
+  .connect(config.mongoUri)
   .then(() => {
     console.log("Connected to the database!");
+  })
+  .catch((err) => {
+    console.error("Database connection failed:", err.message);
   });
 
-mongoose.connection.on("error", () => {
-  throw new Error(`unable to connect to database: ${config.mongoUri}`);
+mongoose.connection.on("error", (err) => {
+  console.error("Database error:", err.message);
 });
 
 app.get("/", (req, res) => {

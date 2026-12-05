@@ -13,6 +13,9 @@ export default function Home() {
 
       <h2>Mission Statement</h2>
       <p>My mission is to combine technology and healthcare to build practical, user-friendly solutions that improve people's lives — while continuously learning and growing as a developer.</p>
+
+      <h2>About This Website</h2>
+      <p>This portfolio is a full-stack web application. The React frontend is hosted on Netlify, the Express backend on Render, and the data is stored in MongoDB Atlas. Every update I push to GitHub is deployed automatically.</p>
     </div>
   )
 }
